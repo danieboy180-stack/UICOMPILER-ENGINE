@@ -5,7 +5,9 @@ Layer 1+2 and Layer 3/4.1/4.2 raw bundles. Needs: pip install pillow numpy"""
 import argparse, importlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
-SPECS = ["spec_fit_home", "spec_fit_stats", "spec_fin_onboarding", "spec_fin_home", "spec_fin_stats"]
+SPECS = ["spec_fit_home", "spec_fit_stats", "spec_fin_onboarding", "spec_fin_home", "spec_fin_stats",
+         "spec_task_splash", "spec_task_home", "spec_task_detail", "spec_inv_balance", "spec_inv_summary", "spec_inv_stock",
+         "spec_bank_welcome", "spec_bank_home", "spec_bank_transfer"]
 
 def main():
     ap = argparse.ArgumentParser()
