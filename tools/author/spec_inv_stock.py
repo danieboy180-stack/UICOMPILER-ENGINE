@@ -1,0 +1,31 @@
+from gen import O
+from helpers import *
+SRC = "a6b362ee4bbeaa453f1ac29775546369.jpg"  # file name inside --src-dir (default _inbox/)
+S = dict(name="inv_stock", src=SRC, crop=(498, 57, 694, 497), theme="light", ocr="medium", status_bar="visible",
+         missing=["The 6M period label is clipped by the right screen edge"],
+         warnings=["Source screen is only about 196px wide; chart axis labels are at the edge of legibility.", "The last x-axis label is spelled 'Des' in the design and recorded as shown."], objs=[
+    O("sb", "other", (498, 60, 694, 78), type="status_bar", rt="header", sem=("StatusBar", "STATUS_BAR", "DISPLAY_CONTROL")),
+    T("time", (511, 66, 535, 74), "10:40", "sb", w="bold", conf=0.85),
+    IC("sbi", (643, 65, 686, 73), "signal wifi battery", "sb", conf=0.8),
+    BTN("back", (512, 93, 530, 114), bg="auto", conf=0.8), IC("backi", (514, 99, 525, 108), "arrow-left", "back", conf=0.75),
+    T("ttl", (583, 93, 609, 102), "MSFT", w="bold", conf=0.9), T("sub", (560, 107, 633, 114), "Microsoft Corporation", conf=0.8),
+    BTN("star", (660, 93, 685, 114), bg="auto", conf=0.8), IC("stari", (667, 97, 679, 109), "star", "star", conf=0.75),
+    CARD("cap", (506, 134, 687, 181), conf=0.9, sem=("MetricCard", "HERO_SECTION", "CONTAINER_CONTROL")),
+    T("capv", (516, 146, 567, 156), "$1780.09B", "cap", w="bold", conf=0.85), T("capl", (516, 161, 580, 168), "Market capitalization", "cap", conf=0.75),
+    O("chg", "badge", (632, 149, 677, 165), "cap", type="change_chip", text="+10.21%", shape="pill", bg="auto", fg="auto", conf=0.75),
+    O("p0", "tab", (510, 198, 527, 216), text="1D", fg="auto", conf=0.75), O("p1", "tab", (542, 198, 558, 216), text="5D", fg="auto", conf=0.75),
+    O("p2", "tab", (575, 198, 593, 216), text="1W", fg="auto", conf=0.75),
+    O("p3", "tab", (606, 198, 630, 216), text="1M", state="selected", shape="pill", bg="auto", fg="auto", weight="bold", conf=0.85),
+    O("p4", "tab", (643, 198, 662, 216), text="3M", fg="auto", conf=0.75), O("p5", "tab", (678, 198, 694, 216), text="6M", fg="auto", conf=0.65),
+    CARD("cc", (506, 232, 686, 433), sem=("ChartCard", "SURFACE_CONTAINER", "CONTAINER_CONTROL"), conf=0.9),
+    O("ch", "chart", (516, 238, 662, 400), "cc", type="line_chart", conf=0.8, sem=("LineChart", "METRIC_DISPLAY", "DISPLAY_CONTROL"),
+      ev={"shape": "Smooth teal line with three peaks, a dashed horizontal guide, a dashed vertical guide ending in a teal dot, and a dark tooltip over the lower left."}),
+    O("tip", "tooltip", (540, 328, 626, 373), "ch", bg="auto", conf=0.85, ev={"shape": "Dark rounded panel with two label and value rows."}),
+    T("o1", (548, 338, 565, 346), "Open", "tip", conf=0.75), T("o2", (592, 338, 617, 346), "$233.53", "tip", conf=0.8),
+    T("c1", (548, 355, 566, 363), "Close", "tip", conf=0.75), T("c2", (592, 355, 617, 363), "$280.21", "tip", conf=0.8),
+    T("yax", (664, 241, 677, 406), "260 | 240 | 220 | 200 | 180 | 160", "cc", ml=True, conf=0.7),
+    T("xax", (516, 415, 656, 421), "Aug | Sept | Oct | Nov | Des", "cc", conf=0.7),
+    O("sell", "button", (506, 448, 592, 477), type="pill_button", text="Sell", shape="rounded", bg="auto", fg="auto", weight="bold", conf=0.85), IC("selli", (556, 457, 565, 468), "arrow-up-right", "sell", conf=0.7),
+    O("buy", "button", (601, 448, 687, 477), type="pill_button", text="Buy", shape="rounded", bg="auto", fg="auto", weight="bold", conf=0.85), IC("buyi", (650, 457, 658, 468), "arrow-down-left", "buy", conf=0.7),
+    O("hind", "other", (559, 491, 633, 495), type="home_indicator", shape="pill", bg="auto"),
+])
