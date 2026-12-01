@@ -1,0 +1,36 @@
+from gen import O
+from helpers import *
+SRC = "a3283cea15e4ac40897e745b1c7f3f82.jpg"  # file name inside --src-dir (default _inbox/)
+def av(k, box): return O(k, "avatar", box, None, shape="circle", cat="photo", conf=0.8)
+S = dict(name="bank_transfer", src=SRC, crop=(504, 110, 684, 496), theme="light", ocr="medium", status_bar="visible",
+         missing=["The second contact row is cut off by the bottom edge of the screen"],
+         warnings=["Source screen is only about 180px wide; the contact list text is faint and partly legible."], objs=[
+    O("sb", "other", (504, 114, 684, 131), type="status_bar", rt="header", sem=("StatusBar", "STATUS_BAR", "DISPLAY_CONTROL")),
+    T("time", (522, 120, 538, 127), "9:41", "sb", w="bold", conf=0.85),
+    O("isl", "other", (566, 114, 622, 131), "sb", type="dynamic_island", shape="pill", bg="auto", sem=("SystemCutout", "STATUS_BAR", "DISPLAY_CONTROL")),
+    IC("sbi", (635, 120, 670, 126), "signal wifi battery", "sb", conf=0.8),
+    IC("backi", (517, 140, 526, 149), "arrow-left", conf=0.8), T("ttl", (582, 140, 606, 148), "Transfer", w="bold", conf=0.85),
+    CARD("form", (515, 161, 672, 228), sem=("FormCard", "SURFACE_CONTAINER", "CONTAINER_CONTROL"), conf=0.9),
+    IC("bi", (523, 173, 534, 184), "bank", "form", conf=0.75), T("dl", (540, 170, 566, 175), "Destination", "form", conf=0.65), T("dv", (540, 181, 571, 188), "Bank BCA", "form", w="bold", conf=0.8),
+    IC("chv", (658, 182, 664, 187), "chevron-down", "form", conf=0.7),
+    IC("ci", (523, 205, 534, 216), "card-plus", "form", conf=0.75), T("al", (540, 201, 578, 206), "Account number", "form", conf=0.65), T("avl", (540, 211, 596, 219), "8009665142887", "form", w="bold", conf=0.75),
+    O("cont", "button", (515, 235, 672, 263), type="pill_button", text="Continue", shape="pill", bg="auto", fg="auto", weight="bold", conf=0.9),
+    T("lt", (515, 275, 571, 285), "Last transfer", w="bold", conf=0.9),
+    av("a0", (517, 295, 543, 321)), av("a1", (550, 295, 574, 321)), av("a2", (581, 295, 602, 321)), av("a3", (612, 295, 639, 321)), av("a4", (645, 295, 671, 321)),
+    T("n0", (521, 327, 538, 334), "Amara", conf=0.75), T("n1", (553, 327, 569, 334), "Ridho", conf=0.75), T("n2", (585, 327, 601, 334), "Safira", conf=0.75),
+    T("n3", (619, 327, 632, 334), "Inara", conf=0.75), T("n4", (650, 327, 666, 334), "Mega", conf=0.75),
+    CARD("sheet", (504, 347, 684, 496), conf=0.9, sem=("BottomSheet", "SURFACE_CONTAINER", "CONTAINER_CONTROL")),
+    O("hnd", "other", (588, 349, 599, 352), "sheet", type="sheet_handle", shape="pill", bg="auto", conf=0.7),
+    T("tl", (516, 359, 566, 369), "Transfer list", "sheet", w="bold", conf=0.9),
+    O("t0", "tab", (515, 382, 536, 395), "sheet", text="All", state="selected", fg="auto", weight="bold", conf=0.8),
+    O("t1", "tab", (544, 382, 570, 395), "sheet", text="Friends", fg="auto", conf=0.7), O("t2", "tab", (583, 382, 614, 395), "sheet", text="Favorites", fg="auto", conf=0.7),
+    O("srch", "input", (517, 402, 671, 424), "sheet", type="search_field", shape="pill", bg="auto", conf=0.85),
+    T("srcht", (527, 409, 547, 416), "Search", "srch", conf=0.7), IC("srchi", (650, 409, 660, 418), "search", "srch", conf=0.7),
+    T("sec", (515, 432, 519, 437), "A", "sheet", conf=0.5),
+    O("ci1", "avatar", (516, 442, 536, 461), "sheet", type="initials_avatar", shape="circle", bg="auto", conf=0.75), T("ini1", (523, 450, 529, 456), "A", "ci1", w="bold", conf=0.7),
+    T("nm1", (542, 444, 566, 451), "Adam S.", "sheet", w="bold", conf=0.8), T("no1", (542, 455, 582, 461), "9007649998451", "sheet", conf=0.5),
+    T("bk1", (643, 450, 656, 456), "BCA", "sheet", w="bold", conf=0.75), IC("mo1", (663, 451, 671, 455), "more-dots", "sheet", conf=0.65),
+    O("ci2", "avatar", (516, 474, 536, 490), "sheet", type="initials_avatar", shape="circle", bg="auto", conf=0.55), T("ini2", (522, 480, 531, 487), "AH", "ci2", conf=0.5),
+    T("nm2", (542, 475, 582, 482), "Agung Hapsin", "sheet", conf=0.6), T("bk2", (647, 480, 656, 487), "BRI", "sheet", conf=0.5), IC("mo2", (663, 482, 671, 486), "more-dots", "sheet", conf=0.55),
+    O("hind", "other", (562, 491, 627, 494), type="home_indicator", shape="pill", bg="auto"),
+])
